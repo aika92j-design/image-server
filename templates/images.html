@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartUploader</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reset.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <section class="upload__intro">
+        <h2 class="upload__title">Upload Photos</h2>
+        <p class="upload__description">Upload selfies, memes, or any fun pictures here.</p>
+    </section>
+
+    <nav class="upload__tabs">
+        <a href="{{ url_for('upload_page') }}" class="upload__tab" id="upload-tab-btn">Upload</a>
+        <a href="{{ url_for('images_page') }}" class="upload__tab upload__tab--active" id="images-tab-btn">Images</a>
+    </nav>
+
+    <section id="file-list-wrapper">
+        {% for image in images %}
+            <div>
+                <img src="{{ url_for('get_image', filename=image.name) }}" width="200" alt="{{ image.name }}">
+                <p>{{ image.name }}</p>
+            </div>
+        {% endfor %}
+    </section>
+
+    <script src="{{ url_for('static', filename='js/images.js') }}"></script>
+</body>
+
+</html>

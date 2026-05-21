@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>image-hosting</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/reset.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="header">
+
+            <h1 class="header__title">
+                Upload Photos
+            </h1>
+
+            <p class="header__text">
+                Upload selfies, memes, or any fun pictures here.
+            </p>
+
+        </div>
+
+        <div class="header__button">
+
+            <a href="{{ url_for('upload_page') }}"
+               class="header__button-btn">
+
+                Talent Showcase
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <div class="hero">
+
+            <div class="hero__img">
+
+                <img class="img"
+                     src="{{ url_for('static', filename='img/Nord.png') }}"
+                     alt="Nord">
+
+            </div>
+
+            <div class="hero__img">
+
+                <img class="img"
+                     src="{{ url_for('static', filename='img/Cat.png') }}"
+                     alt="Cat">
+
+            </div>
+
+            <div class="hero__img">
+
+                <img class="img"
+                     src="{{ url_for('static', filename='img/Griz.png') }}"
+                     alt="Griz">
+
+            </div>
+
+            <div class="hero__img">
+
+                <img class="img"
+                     src="{{ url_for('static', filename='img/Zero.png') }}"
+                     alt="Zero">
+
+            </div>
+
+            <div class="hero__img">
+
+                <img class="img"
+                     src="{{ url_for('static', filename='img/Eric.png') }}"
+                     alt="Eric">
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+
+</body>
+
+</html>
